@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+body { margin:0; padding:20px; font-family:system-ui, -apple-system, sans-serif; background:#fff; }
+h2 { margin:0 0 12px 0; color:#222; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.card { background:#f9f9fb; border-radius:12px; padding:16px; }
+.card h3 { margin:0 0 8px 0; font-size:15px; }
+.full { grid-column:1/-1; }
+.note { color:#888; font-size:12px; margin-top:8px; }
+canvas { max-height:220px !important; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { text-align:left; padding:6px 8px; background:#eee; }
+td { padding:5px 8px; border-bottom:1px solid #e8e8e8; }
+.badge { display:inline-block; padding:2px 8px; border-radius:999px; font-weight:600; font-size:11px; }
+.red { background:#ffcdd2; color:#b71c1c; }
+.yellow { background:#fff9c4; color:#f57f17; }
+.green { background:#c8e6c9; color:#1b5e20; }
+.gray { background:#e0e0e0; color:#555; }
+</style>
+</head><body>
+<h2>💚 WHOOP Weekly Stats — Angela Hudson</h2>
+<p style="color:#666;margin:0 0 16px 0">Jun 21 – Jun 28, 2026 · user_id 38413189</p>
+
+<div class="grid">
+<div class="card">
+<h3 style="color:#2e7d32">💚 Recovery %</h3>
+<canvas id="rec"></canvas>
+</div>
+<div class="card">
+<h3 style="color:#7b1fa2">💜 Sleep Performance %</h3>
+<canvas id="sleep"></canvas>
+</div>
+<div class="card full">
+<h3 style="color:#c62828">❤️ Daily Strain</h3>
+<canvas id="strain"></canvas>
+</div>
+</div>
+
+<div class="card full" style="margin-top:20px">
+<h3>📊 Full Data Table</h3>
+<table>
+<tr><th>Date</th><th>Recovery</th><th>RHR</th><th>HRV</th><th>Sleep Perf</th><th>Time in Bed</th><th>Strain</th><th>Notes</th></tr>
+<tr><td>Jun 21</td><td><span class="badge red">34%</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td><b>12.9</b></td><td></td></tr>
+<tr><td>Jun 22</td><td><span class="badge yellow">45%</span></td><td>—</td><td>—</td><td><span class="badge yellow">69%</span></td><td>6h 15m</td><td><b>7.7</b></td><td></td></tr>
+<tr><td>Jun 23</td><td><span class="badge yellow">66%</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td><b>4.6</b></td><td></td></tr>
+<tr><td>Jun 24</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><b>7.7</b></td><td></td></tr>
+<tr><td>Jun 25</td><td><span class="badge yellow">63%</span></td><td>77</td><td>27.0</td><td><span class="badge green">72%</span></td><td>8h 51m</td><td><b>7.4</b></td><td></td></tr>
+<tr><td>Jun 26</td><td><span class="badge green">93%</span></td><td>73</td><td>44.7</td><td><span class="badge green">79%</span></td><td>8h 00m</td><td><b>4.5</b></td><td>✨ Great day!</td></tr>
+<tr><td>Jun 27</td><td><span class="badge red">21%</span></td><td>77</td><td>37.8</td><td><span class="badge red">30%</span></td><td>3h 53m</td><td><b>6.4</b></td><td>Rough sleep</td></tr>
+<tr><td>Jun 28</td><td><span class="badge gray">15%</span></td><td>81</td><td>11.1</td><td><span class="badge yellow">64%</span></td><td>5h 44m</td><td><b>0.3</b></td><td>⚠️ Watch off charging — invalid</td></tr>
+</table>
+<p class="note">Data pulled Jun 28, 2026 via WHOOP Developer API. Stress Monitor data is not available via the API (recovery/sleep/cycles/workouts only).</p>
+</div>
+
+<script>
+const labels = ['6/21','6/22','6/23','6/24','6/25','6/26','6/27','6/28'];
+const rec = [34,45,66,null,63,93,21,15];
+const recColors = rec.map(v => v==null ? '#ddd' : v>=67 ? '#4caf50' : v>=34 ? '#ffc107' : '#e53935');
+const sleepLabels = ['6/22','6/23','6/24','6/25','6/26','6/27','6/28'];
+const sleep = [69,null,null,72,79,30,64];
+const strainLabels = ['6/21','6/22','6/23','6/24','6/25','6/26','6/27','6/28'];
+const strain = [12.9,7.7,4.6,7.7,7.4,4.5,6.4,0.3];
+
+new Chart(document.getElementById('rec'), {
+  type:'bar',
+  data:{labels, datasets:[{label:'Recovery %', data:rec, backgroundColor:recColors, borderRadius:4}]},
+  options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,max:100}}}
+});
+new Chart(document.getElementById('sleep'), {
+  type:'bar',
+  data:{labels:sleepLabels, datasets:[{label:'Sleep %', data:sleep, backgroundColor:'#ab47bc', borderRadius:4}]},
+  options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,max:100}}}
+});
+new Chart(document.getElementById('strain'), {
+  type:'bar',
+  data:{labels:strainLabels, datasets:[{label:'Strain', data:strain, backgroundColor:'#e53935', borderRadius:4}]},
+  options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}}}
+});
+</script>
+</body></html>
