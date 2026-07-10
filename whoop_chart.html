@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WHOOP Stats — Angela Hudson</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
 <style>
 body { margin:0; padding:20px; font-family:system-ui, -apple-system, sans-serif; background:#fff; color:#222; }
 h2 { margin:0 0 4px 0; color:#222; }
@@ -26,42 +27,41 @@ td { padding:5px 8px; border-bottom:1px solid #e8e8e8; }
 .stat { background:#f5f5f7; border-radius:10px; padding:10px 16px; }
 .stat .lbl { font-size:11px; color:#888; text-transform:uppercase; letter-spacing:.04em; }
 .stat .val { font-size:20px; font-weight:700; }
-.legend { display:flex; flex-wrap:wrap; gap:20px; font-size:13px; color:#555; margin-bottom:16px; }
-.legend-group { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.legend-swatch { width:14px; height:14px; border-radius:3px; display:inline-block; }
-.legend-item { display:flex; align-items:center; gap:5px; white-space:nowrap; }
+.legend-box { background:#f9f9fb; border-radius:12px; padding:18px 20px; margin-bottom:20px; font-size:13.5px; color:#444; line-height:1.6; }
+.legend-box h3 { margin:0 0 12px 0; font-size:15px; }
+.legend-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+.legend-item-card { background:#fff; border-radius:8px; padding:10px 14px; border:1px solid #e8e8e8; }
+.legend-item-card strong { display:block; margin-bottom:2px; }
+.legend-swatch { width:13px; height:13px; border-radius:3px; display:inline-block; vertical-align:middle; margin-right:3px; }
+.legend-scale { font-size:12px; color:#777; }
 @media (max-width:700px){ .grid{grid-template-columns:1fr;} }
 </style>
 </head><body>
 <h2>💚 WHOOP Stats — Angela Hudson</h2>
 <p class="sub">Jun 21 – Jul 10, 2026 · user_id 38413189 · 18 scored days</p>
 
-<div class="card full" style="margin-bottom:20px">
+<div class="legend-box">
 <h3>📖 How to Read This</h3>
-<div class="legend">
-  <div class="legend-group">
-    <strong>Recovery:</strong>
-    <span class="legend-item"><span class="legend-swatch" style="background:#4caf50"></span> Green 67–100% = Recovered, ready for strain</span>
-    <span class="legend-item"><span class="legend-swatch" style="background:#ffc107"></span> Yellow 34–66% = Maintained, moderate strain OK</span>
-    <span class="legend-item"><span class="legend-swatch" style="background:#e53935"></span> Red 0–33% = Strained, take it easy</span>
+<div class="legend-grid">
+  <div class="legend-item-card">
+    <strong>💚 Recovery %</strong>
+    How ready your body is for strain today, based on HRV, RHR, sleep &amp; resp. rate.<br>
+    <span class="legend-scale"><span class="legend-swatch" style="background:#4caf50"></span>67–100% Green = Go hard &nbsp; <span class="legend-swatch" style="background:#ffc107"></span>34–66% Yellow = Moderate &nbsp; <span class="legend-swatch" style="background:#e53935"></span>0–33% Red = Rest</span>
   </div>
-</div>
-<div class="legend">
-  <div class="legend-group">
-    <strong>Sleep Performance:</strong>
-    <span class="legend-item"><span class="legend-swatch" style="background:#ab47bc"></span> % of your sleep need actually met</span>
+  <div class="legend-item-card">
+    <strong>💜 Sleep Performance</strong>
+    % of your personal sleep need that you actually got. WHOOP calculates your sleep need (~7h 20m for Angela) based on baseline + recent strain + sleep debt.<br>
+    <span class="legend-scale"><span class="legend-swatch" style="background:#1b5e20"></span> 85%+ = Great &nbsp; <span class="legend-swatch" style="background:#f57f17"></span> 70–84% = Good &nbsp; <span class="legend-swatch" style="background:#b71c1c"></span> &lt;70% = Needs work</span>
   </div>
-  <div class="legend-group">
-    <strong>Daily Strain:</strong>
-    <span class="legend-item"><span class="legend-swatch" style="background:#e53935"></span> 0–21 scale, cardiovascular load for the day</span>
+  <div class="legend-item-card">
+    <strong>❤️ Daily Strain</strong>
+    Total cardiovascular load for the day, 0–21 scale.<br>
+    <span class="legend-scale">0–9 = Light &nbsp; 10–13 = Moderate &nbsp; 14–17 = High &nbsp; 18–21 = All Out<br>Your range this period: 4.5 – 12.9</span>
   </div>
-</div>
-<div class="legend">
-  <div class="legend-group">
-    <strong>Metrics:</strong>
-    <span>RHR = Resting Heart Rate (bpm)</span>
-    <span>·</span>
-    <span>HRV = Heart Rate Variability (ms) — higher = better recovery</span>
+  <div class="legend-item-card">
+    <strong>📊 RHR &amp; HRV</strong>
+    <b>RHR</b> = Resting Heart Rate. Lower is generally better (yours: 71–81 bpm, avg 76).<br>
+    <b>HRV</b> = Heart Rate Variability — variation between heartbeats. Higher = better recovery &amp; nervous system balance (yours: 11–45 ms, avg 26 ms).
   </div>
 </div>
 </div>
@@ -94,26 +94,26 @@ td { padding:5px 8px; border-bottom:1px solid #e8e8e8; }
 <h3>📊 Full Data Table</h3>
 <table>
 <tr><th>Date</th><th>Recovery</th><th>RHR</th><th>HRV</th><th>Sleep Perf</th><th>Time in Bed</th><th>Strain</th><th>Notes</th></tr>
-<tr><td>Jun 21</td><td><span class="badge yellow">45%</span></td><td>75</td><td>25.5</td><td><span class="badge green">78%</span></td><td>5h 21m</td><td><b>12.9</b></td><td></td></tr>
-<tr><td>Jun 22</td><td><span class="badge yellow">47%</span></td><td>75</td><td>23.9</td><td><span class="badge green">77%</span></td><td>8h 45m</td><td><b>7.7</b></td><td></td></tr>
-<tr><td>Jun 23</td><td><span class="badge yellow">36%</span></td><td>78</td><td>19.9</td><td><span class="badge green">69%</span></td><td>6h 15m</td><td><b>4.6</b></td><td></td></tr>
+<tr><td>Jun 21</td><td><span class="badge yellow">45%</span></td><td>75</td><td>25.5</td><td><span class="badge yellow">78%</span></td><td>5h 21m</td><td><b>12.9</b></td><td></td></tr>
+<tr><td>Jun 22</td><td><span class="badge yellow">47%</span></td><td>75</td><td>23.9</td><td><span class="badge yellow">77%</span></td><td>8h 45m</td><td><b>7.7</b></td><td></td></tr>
+<tr><td>Jun 23</td><td><span class="badge yellow">36%</span></td><td>78</td><td>19.9</td><td><span class="badge red">69%</span></td><td>6h 15m</td><td><b>4.6</b></td><td></td></tr>
 <tr><td>Jun 24</td><td><span class="badge gray">—</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>No data</td></tr>
-<tr><td>Jun 25</td><td><span class="badge yellow">63%</span></td><td>77</td><td>27.0</td><td><span class="badge green">72%</span></td><td>8h 51m</td><td><b>7.4</b></td><td></td></tr>
-<tr><td>Jun 26</td><td><span class="badge green">93%</span></td><td>73</td><td>44.7</td><td><span class="badge green">79%</span></td><td>8h 00m</td><td><b>4.5</b></td><td>✨ Best recovery</td></tr>
+<tr><td>Jun 25</td><td><span class="badge yellow">63%</span></td><td>77</td><td>27.0</td><td><span class="badge yellow">72%</span></td><td>8h 51m</td><td><b>7.4</b></td><td></td></tr>
+<tr><td>Jun 26</td><td><span class="badge green">93%</span></td><td>73</td><td>44.7</td><td><span class="badge yellow">79%</span></td><td>8h 00m</td><td><b>4.5</b></td><td>✨ Best recovery</td></tr>
 <tr><td>Jun 27</td><td><span class="badge red">21%</span></td><td>77</td><td>37.8</td><td><span class="badge red">30%</span></td><td>3h 52m</td><td><b>6.4</b></td><td>Rough sleep</td></tr>
-<tr><td>Jun 28</td><td><span class="badge red">15%</span></td><td>81</td><td>11.1</td><td><span class="badge yellow">64%</span></td><td>5h 44m</td><td><b>6.0</b></td><td></td></tr>
-<tr><td>Jun 29</td><td><span class="badge green">75%</span></td><td>73</td><td>35.4</td><td><span class="badge yellow">67%</span></td><td>6h 55m</td><td><b>5.9</b></td><td></td></tr>
+<tr><td>Jun 28</td><td><span class="badge red">15%</span></td><td>81</td><td>11.1</td><td><span class="badge red">64%</span></td><td>5h 44m</td><td><b>6.0</b></td><td></td></tr>
+<tr><td>Jun 29</td><td><span class="badge green">75%</span></td><td>73</td><td>35.4</td><td><span class="badge red">67%</span></td><td>6h 55m</td><td><b>5.9</b></td><td></td></tr>
 <tr><td>Jun 30</td><td><span class="badge gray">—</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>No data</td></tr>
-<tr><td>Jul 01</td><td><span class="badge yellow">42%</span></td><td>77</td><td>21.7</td><td><span class="badge yellow">66%</span></td><td>7h 45m</td><td><b>6.0</b></td><td></td></tr>
-<tr><td>Jul 02</td><td><span class="badge yellow">38%</span></td><td>78</td><td>20.0</td><td><span class="badge green">75%</span></td><td>6h 53m</td><td><b>9.9</b></td><td></td></tr>
-<tr><td>Jul 03</td><td><span class="badge yellow">52%</span></td><td>77</td><td>25.2</td><td><span class="badge green">76%</span></td><td>7h 39m</td><td><b>5.4</b></td><td></td></tr>
-<tr><td>Jul 04</td><td><span class="badge red">27%</span></td><td>77</td><td>14.9</td><td><span class="badge yellow">68%</span></td><td>5h 55m</td><td><b>10.3</b></td><td></td></tr>
-<tr><td>Jul 05</td><td><span class="badge yellow">64%</span></td><td>74</td><td>27.9</td><td><span class="badge green">77%</span></td><td>8h 52m</td><td><b>11.4</b></td><td></td></tr>
-<tr><td>Jul 06</td><td><span class="badge green">83%</span></td><td>76</td><td>33.8</td><td><span class="badge green">79%</span></td><td>9h 57m</td><td><b>7.1</b></td><td>💚 Great recovery</td></tr>
+<tr><td>Jul 01</td><td><span class="badge yellow">42%</span></td><td>77</td><td>21.7</td><td><span class="badge red">66%</span></td><td>7h 45m</td><td><b>6.0</b></td><td></td></tr>
+<tr><td>Jul 02</td><td><span class="badge yellow">38%</span></td><td>78</td><td>20.0</td><td><span class="badge yellow">75%</span></td><td>6h 53m</td><td><b>9.9</b></td><td></td></tr>
+<tr><td>Jul 03</td><td><span class="badge yellow">52%</span></td><td>77</td><td>25.2</td><td><span class="badge yellow">76%</span></td><td>7h 39m</td><td><b>5.4</b></td><td></td></tr>
+<tr><td>Jul 04</td><td><span class="badge red">27%</span></td><td>77</td><td>14.9</td><td><span class="badge red">68%</span></td><td>5h 55m</td><td><b>10.3</b></td><td></td></tr>
+<tr><td>Jul 05</td><td><span class="badge yellow">64%</span></td><td>74</td><td>27.9</td><td><span class="badge yellow">77%</span></td><td>8h 52m</td><td><b>11.4</b></td><td></td></tr>
+<tr><td>Jul 06</td><td><span class="badge green">83%</span></td><td>76</td><td>33.8</td><td><span class="badge yellow">79%</span></td><td>9h 57m</td><td><b>7.1</b></td><td>💚 Great recovery</td></tr>
 <tr><td>Jul 07</td><td><span class="badge red">14%</span></td><td>71</td><td>27.6</td><td><span class="badge red">22%</span></td><td>1h 36m</td><td><b>12.7</b></td><td>🏖️ Beach day</td></tr>
-<tr><td>Jul 08</td><td><span class="badge yellow">47%</span></td><td>73</td><td>26.8</td><td><span class="badge yellow">54%</span></td><td>6h 22m</td><td><b>10.4</b></td><td></td></tr>
-<tr><td>Jul 09</td><td><span class="badge yellow">51%</span></td><td>79</td><td>21.8</td><td><span class="badge green">78%</span></td><td>11h 06m</td><td><b>5.0</b></td><td></td></tr>
-<tr><td>Jul 10</td><td><span class="badge yellow">49%</span></td><td>76</td><td>21.0</td><td><span class="badge green">75%</span></td><td>9h 30m</td><td><b>4.6</b></td><td></td></tr>
+<tr><td>Jul 08</td><td><span class="badge yellow">47%</span></td><td>73</td><td>26.8</td><td><span class="badge red">54%</span></td><td>6h 22m</td><td><b>10.4</b></td><td></td></tr>
+<tr><td>Jul 09</td><td><span class="badge yellow">51%</span></td><td>79</td><td>21.8</td><td><span class="badge yellow">78%</span></td><td>11h 06m</td><td><b>5.0</b></td><td></td></tr>
+<tr><td>Jul 10</td><td><span class="badge yellow">49%</span></td><td>76</td><td>21.0</td><td><span class="badge yellow">75%</span></td><td>9h 30m</td><td><b>4.6</b></td><td></td></tr>
 </table>
 <p class="note">Data pulled Jul 10, 2026 via WHOOP Developer API (recovery / sleep / cycles). Dates with no data: Jun 24, Jun 30. Stress Monitor data is not available via the API.</p>
 </div>
@@ -123,22 +123,65 @@ const labels = ['6/21','6/22','6/23','6/24','6/25','6/26','6/27','6/28','6/29','
 const rec = [45,47,36,null,63,93,21,15,75,null,42,38,52,27,64,83,14,47,51,49];
 const recColors = rec.map(v => v==null ? '#ddd' : v>=67 ? '#4caf50' : v>=34 ? '#ffc107' : '#e53935');
 const sleep = [78,77,69,null,72,79,30,64,67,null,66,75,76,68,77,79,22,54,78,75];
+// Sleep Perf colors: 85%+ green, 70-84% yellow, <70% red — matches table badges
+const sleepColors = sleep.map(v => v==null ? '#ddd' : v>=85 ? '#4caf50' : v>=70 ? '#ffc107' : '#e53935');
 const strain = [12.9,7.7,4.6,null,7.4,4.5,6.4,6.0,5.9,null,6.0,9.9,5.4,10.3,11.4,7.1,12.7,10.4,5.0,4.6];
+// Strain colors: 0-9 light, 10-13 moderate, 14+ high
+const strainColors = strain.map(v => v==null ? '#ddd' : v>=14 ? '#c62828' : v>=10 ? '#ef6c00' : '#e53935');
+
+// annotation plugin for threshold lines
+const thresholdLine = (y, color, label) => ({
+  type: 'line', yMin: y, yMax: y,
+  borderColor: color, borderWidth: 1.5, borderDash: [5,4],
+});
 
 new Chart(document.getElementById('rec'), {
   type:'bar',
   data:{labels, datasets:[{label:'Recovery %', data:rec, backgroundColor:recColors, borderRadius:4}]},
-  options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,max:100}}}
+  options:{
+    plugins:{
+      legend:{display:false},
+      annotation: {
+        annotations: {
+          greenLine: { type:'line', yMin:67, yMax:67, borderColor:'#4caf50', borderWidth:1.5, borderDash:[5,4] },
+          yellowLine: { type:'line', yMin:34, yMax:34, borderColor:'#ffc107', borderWidth:1.5, borderDash:[5,4] },
+        }
+      }
+    },
+    scales:{y:{beginAtZero:true,max:100}}
+  }
 });
 new Chart(document.getElementById('sleep'), {
   type:'bar',
-  data:{labels, datasets:[{label:'Sleep %', data:sleep, backgroundColor:'#ab47bc', borderRadius:4}]},
-  options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,max:100}}}
+  data:{labels, datasets:[{label:'Sleep %', data:sleep, backgroundColor:sleepColors, borderRadius:4}]},
+  options:{
+    plugins:{
+      legend:{display:false},
+      annotation: {
+        annotations: {
+          greatLine: { type:'line', yMin:85, yMax:85, borderColor:'#4caf50', borderWidth:1.5, borderDash:[5,4] },
+          goodLine: { type:'line', yMin:70, yMax:70, borderColor:'#ffc107', borderWidth:1.5, borderDash:[5,4] },
+        }
+      }
+    },
+    scales:{y:{beginAtZero:true,max:100}}
+  }
 });
 new Chart(document.getElementById('strain'), {
   type:'bar',
-  data:{labels, datasets:[{label:'Strain', data:strain, backgroundColor:'#e53935', borderRadius:4}]},
-  options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}}}
+  data:{labels, datasets:[{label:'Strain', data:strain, backgroundColor:strainColors, borderRadius:4}]},
+  options:{
+    plugins:{
+      legend:{display:false},
+      annotation: {
+        annotations: {
+          modLine: { type:'line', yMin:10, yMax:10, borderColor:'#ef6c00', borderWidth:1.5, borderDash:[5,4] },
+          highLine: { type:'line', yMin:14, yMax:14, borderColor:'#c62828', borderWidth:1.5, borderDash:[5,4] },
+        }
+      }
+    },
+    scales:{y:{beginAtZero:true, max:15}}
+  }
 });
 </script>
 </body></html>
