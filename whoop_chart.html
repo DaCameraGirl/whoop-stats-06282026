@@ -1,29 +1,45 @@
-
 <!DOCTYPE html>
 <html><head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHOOP Stats — Angela Hudson</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <style>
-body { margin:0; padding:20px; font-family:system-ui, -apple-system, sans-serif; background:#fff; }
-h2 { margin:0 0 12px 0; color:#222; }
+body { margin:0; padding:20px; font-family:system-ui, -apple-system, sans-serif; background:#fff; color:#222; }
+h2 { margin:0 0 4px 0; color:#222; }
+.sub { color:#666; margin:0 0 16px 0; }
 .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
 .card { background:#f9f9fb; border-radius:12px; padding:16px; }
 .card h3 { margin:0 0 8px 0; font-size:15px; }
 .full { grid-column:1/-1; }
 .note { color:#888; font-size:12px; margin-top:8px; }
-canvas { max-height:220px !important; }
+canvas { max-height:240px !important; }
 table { width:100%; border-collapse:collapse; font-size:13px; }
 th { text-align:left; padding:6px 8px; background:#eee; }
 td { padding:5px 8px; border-bottom:1px solid #e8e8e8; }
-.badge { display:inline-block; padding:2px 8px; border-radius:999px; font-weight:600; font-size:11px; }
+.badge { display:inline-block; padding:2px 8px; border-radius:999px; font-weight:600; font-size:11px; white-space:nowrap; }
 .red { background:#ffcdd2; color:#b71c1c; }
 .yellow { background:#fff9c4; color:#f57f17; }
 .green { background:#c8e6c9; color:#1b5e20; }
 .gray { background:#e0e0e0; color:#555; }
+.stats { display:flex; flex-wrap:wrap; gap:16px; margin:12px 0 20px 0; }
+.stat { background:#f5f5f7; border-radius:10px; padding:10px 16px; }
+.stat .lbl { font-size:11px; color:#888; text-transform:uppercase; letter-spacing:.04em; }
+.stat .val { font-size:20px; font-weight:700; }
+@media (max-width:700px){ .grid{grid-template-columns:1fr;} }
 </style>
 </head><body>
-<h2>💚 WHOOP Weekly Stats — Angela Hudson</h2>
-<p style="color:#666;margin:0 0 16px 0">Jun 21 – Jun 29, 2026 · user_id 38413189</p>
+<h2>💚 WHOOP Stats — Angela Hudson</h2>
+<p class="sub">Jun 21 – Jul 10, 2026 · user_id 38413189 · 18 scored days</p>
+
+<div class="stats">
+  <div class="stat"><div class="lbl">Avg Recovery</div><div class="val">46%</div></div>
+  <div class="stat"><div class="lbl">Avg RHR</div><div class="val">76 bpm</div></div>
+  <div class="stat"><div class="lbl">Avg HRV</div><div class="val">26.2 ms</div></div>
+  <div class="stat"><div class="lbl">Avg Sleep Perf</div><div class="val">65%</div></div>
+  <div class="stat"><div class="lbl">Avg Strain</div><div class="val">7.6</div></div>
+  <div class="stat"><div class="lbl">Best Recovery</div><div class="val" style="color:#2e7d32">93% · Jun 26</div></div>
+</div>
 
 <div class="grid">
 <div class="card">
@@ -44,27 +60,36 @@ td { padding:5px 8px; border-bottom:1px solid #e8e8e8; }
 <h3>📊 Full Data Table</h3>
 <table>
 <tr><th>Date</th><th>Recovery</th><th>RHR</th><th>HRV</th><th>Sleep Perf</th><th>Time in Bed</th><th>Strain</th><th>Notes</th></tr>
-<tr><td>Jun 21</td><td><span class="badge yellow">45%</span></td><td>75</td><td>25.5</td><td>—</td><td>—</td><td><b>12.9</b></td><td></td></tr>
-<tr><td>Jun 22</td><td><span class="badge yellow">47%</span></td><td>75</td><td>23.9</td><td>—</td><td>7h 25m</td><td><b>7.7</b></td><td></td></tr>
-<tr><td>Jun 23</td><td><span class="badge yellow">36%</span></td><td>78</td><td>19.9</td><td>—</td><td>5h 13m</td><td><b>4.6</b></td><td></td></tr>
-<tr><td>Jun 24</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><b>7.7</b></td><td></td></tr>
+<tr><td>Jun 21</td><td><span class="badge yellow">45%</span></td><td>75</td><td>25.5</td><td><span class="badge green">78%</span></td><td>5h 21m</td><td><b>12.9</b></td><td></td></tr>
+<tr><td>Jun 22</td><td><span class="badge yellow">47%</span></td><td>75</td><td>23.9</td><td><span class="badge green">77%</span></td><td>8h 45m</td><td><b>7.7</b></td><td></td></tr>
+<tr><td>Jun 23</td><td><span class="badge yellow">36%</span></td><td>78</td><td>19.9</td><td><span class="badge green">69%</span></td><td>6h 15m</td><td><b>4.6</b></td><td></td></tr>
+<tr><td>Jun 24</td><td><span class="badge gray">—</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>No data</td></tr>
 <tr><td>Jun 25</td><td><span class="badge yellow">63%</span></td><td>77</td><td>27.0</td><td><span class="badge green">72%</span></td><td>8h 51m</td><td><b>7.4</b></td><td></td></tr>
-<tr><td>Jun 26</td><td><span class="badge green">93%</span></td><td>73</td><td>44.7</td><td><span class="badge green">79%</span></td><td>8h 00m</td><td><b>4.5</b></td><td>✨ Great day!</td></tr>
-<tr><td>Jun 27</td><td><span class="badge red">21%</span></td><td>77</td><td>37.8</td><td><span class="badge red">30%</span></td><td>3h 53m</td><td><b>6.4</b></td><td>Rough sleep</td></tr>
+<tr><td>Jun 26</td><td><span class="badge green">93%</span></td><td>73</td><td>44.7</td><td><span class="badge green">79%</span></td><td>8h 00m</td><td><b>4.5</b></td><td>✨ Best recovery</td></tr>
+<tr><td>Jun 27</td><td><span class="badge red">21%</span></td><td>77</td><td>37.8</td><td><span class="badge red">30%</span></td><td>3h 52m</td><td><b>6.4</b></td><td>Rough sleep</td></tr>
 <tr><td>Jun 28</td><td><span class="badge red">15%</span></td><td>81</td><td>11.1</td><td><span class="badge yellow">64%</span></td><td>5h 44m</td><td><b>6.0</b></td><td></td></tr>
-<tr><td>Jun 29</td><td><span class="badge green">75%</span></td><td>73</td><td>35.4</td><td>—</td><td>5h 53m</td><td><b>7.0</b></td><td></td></tr>
+<tr><td>Jun 29</td><td><span class="badge green">75%</span></td><td>73</td><td>35.4</td><td><span class="badge yellow">67%</span></td><td>6h 55m</td><td><b>5.9</b></td><td></td></tr>
+<tr><td>Jun 30</td><td><span class="badge gray">—</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>No data</td></tr>
+<tr><td>Jul 01</td><td><span class="badge yellow">42%</span></td><td>77</td><td>21.7</td><td><span class="badge yellow">66%</span></td><td>7h 45m</td><td><b>6.0</b></td><td></td></tr>
+<tr><td>Jul 02</td><td><span class="badge yellow">38%</span></td><td>78</td><td>20.0</td><td><span class="badge green">75%</span></td><td>6h 53m</td><td><b>9.9</b></td><td></td></tr>
+<tr><td>Jul 03</td><td><span class="badge yellow">52%</span></td><td>77</td><td>25.2</td><td><span class="badge green">76%</span></td><td>7h 39m</td><td><b>5.4</b></td><td></td></tr>
+<tr><td>Jul 04</td><td><span class="badge red">27%</span></td><td>77</td><td>14.9</td><td><span class="badge yellow">68%</span></td><td>5h 55m</td><td><b>10.3</b></td><td></td></tr>
+<tr><td>Jul 05</td><td><span class="badge yellow">64%</span></td><td>74</td><td>27.9</td><td><span class="badge green">77%</span></td><td>8h 52m</td><td><b>11.4</b></td><td></td></tr>
+<tr><td>Jul 06</td><td><span class="badge green">83%</span></td><td>76</td><td>33.8</td><td><span class="badge green">79%</span></td><td>9h 57m</td><td><b>7.1</b></td><td>💚 Great recovery</td></tr>
+<tr><td>Jul 07</td><td><span class="badge red">14%</span></td><td>71</td><td>27.6</td><td><span class="badge red">22%</span></td><td>1h 36m</td><td><b>12.7</b></td><td>🏖️ Beach day</td></tr>
+<tr><td>Jul 08</td><td><span class="badge yellow">47%</span></td><td>73</td><td>26.8</td><td><span class="badge yellow">54%</span></td><td>6h 22m</td><td><b>10.4</b></td><td></td></tr>
+<tr><td>Jul 09</td><td><span class="badge yellow">51%</span></td><td>79</td><td>21.8</td><td><span class="badge green">78%</span></td><td>11h 06m</td><td><b>5.0</b></td><td></td></tr>
+<tr><td>Jul 10</td><td><span class="badge yellow">49%</span></td><td>76</td><td>21.0</td><td><span class="badge green">75%</span></td><td>9h 30m</td><td><b>4.6</b></td><td></td></tr>
 </table>
-<p class="note">Data pulled Jun 30, 2026 via WHOOP Developer API. Stress Monitor data is not available via the API (recovery/sleep/cycles/workouts only).</p>
+<p class="note">Data pulled Jul 10, 2026 via WHOOP Developer API (recovery / sleep / cycles). Dates with no data: Jun 24, Jun 30. Stress Monitor data is not available via the API.</p>
 </div>
 
 <script>
-const labels = ['6/21','6/22','6/23','6/24','6/25','6/26','6/27','6/28','6/29'];
-const rec = [45,47,36,null,63,93,21,15,75];
+const labels = ['6/21','6/22','6/23','6/24','6/25','6/26','6/27','6/28','6/29','6/30','7/1','7/2','7/3','7/4','7/5','7/6','7/7','7/8','7/9','7/10'];
+const rec = [45,47,36,null,63,93,21,15,75,null,42,38,52,27,64,83,14,47,51,49];
 const recColors = rec.map(v => v==null ? '#ddd' : v>=67 ? '#4caf50' : v>=34 ? '#ffc107' : '#e53935');
-const sleepLabels = ['6/22','6/23','6/24','6/25','6/26','6/27','6/28'];
-const sleep = [69,null,null,72,79,30,64];
-const strainLabels = ['6/21','6/22','6/23','6/24','6/25','6/26','6/27','6/28','6/29'];
-const strain = [12.9,7.7,4.6,7.7,7.4,4.5,6.4,6.0,7.0];
+const sleep = [78,77,69,null,72,79,30,64,67,null,66,75,76,68,77,79,22,54,78,75];
+const strain = [12.9,7.7,4.6,null,7.4,4.5,6.4,6.0,5.9,null,6.0,9.9,5.4,10.3,11.4,7.1,12.7,10.4,5.0,4.6];
 
 new Chart(document.getElementById('rec'), {
   type:'bar',
@@ -73,12 +98,12 @@ new Chart(document.getElementById('rec'), {
 });
 new Chart(document.getElementById('sleep'), {
   type:'bar',
-  data:{labels:sleepLabels, datasets:[{label:'Sleep %', data:sleep, backgroundColor:'#ab47bc', borderRadius:4}]},
+  data:{labels, datasets:[{label:'Sleep %', data:sleep, backgroundColor:'#ab47bc', borderRadius:4}]},
   options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,max:100}}}
 });
 new Chart(document.getElementById('strain'), {
   type:'bar',
-  data:{labels:strainLabels, datasets:[{label:'Strain', data:strain, backgroundColor:'#e53935', borderRadius:4}]},
+  data:{labels, datasets:[{label:'Strain', data:strain, backgroundColor:'#e53935', borderRadius:4}]},
   options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}}}
 });
 </script>
