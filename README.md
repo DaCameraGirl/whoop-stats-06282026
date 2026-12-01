@@ -35,3 +35,18 @@ Or view it live via GitHub Pages (enable Pages on this repo → `whoop_chart.htm
 ---
 
 Built with ❤️ by Cheetah 🐆 for Angela
+
+# whoop-stats-06282026
+
+💚 Interactive WHOOP stats dashboard — Recovery / Sleep / Strain charts built with Chart.js
+
+## Live demo
+
+https://dacameragirl.github.io/whoop-stats-06282026/
+
+
+## Portfolio status
+
+Public project repository. Existing documentation and multilingual content are preserved. Live-link information is included only from verified repository metadata. No application audit, gameplay test, build, dependency install, or deployment change is claimed.
+
+
